@@ -1,7 +1,13 @@
 package com.example.Backend.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Data
@@ -29,7 +35,24 @@ public class User {
     @Column(nullable = false)
     private String graduationYear;
 
-    // ⭐ NEW: Role field, default to 'user' for new signups
     private String role = "user";
     private boolean isApproved = false;
+
+    // --- NEW: Field for Skills ---
+    // This stores the skills as a single text string
+    // e.g., "Java, React, Spring Boot"
+    @Column(columnDefinition = "TEXT")
+    private String skills;
+
+    // --- Relationship to Experiences ---
+    @OneToMany(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY,
+            orphanRemoval = true
+    )
+    @JsonManagedReference
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private Set<Experience> experiences = new HashSet<>();
 }
