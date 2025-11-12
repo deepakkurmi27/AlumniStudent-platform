@@ -106,7 +106,7 @@ const Layout = () => {
             />
             <Tabs.Screen name="Guidance" options={{ title: 'Guidance', tabBarIcon: ({ color, size }) => (<Ionicons name="bulb" color={color} size={size} />), headerShown: false, }} />
             <Tabs.Screen name="Events" options={{ title: 'Events', tabBarIcon: ({ color, size }) => (<Ionicons name="calendar" color={color} size={size} />), headerShown: false, }} />
-            <Tabs.Screen name="People" options={{ title: "People", tabBarIcon: ({ color, size }) => (<Ionicons name="people" color={color} size={size} />), headerShown: false, }} />
+            <Tabs.Screen name="People" options={{ title: "Alumni", tabBarIcon: ({ color, size }) => (<Ionicons name="people" color={color} size={size} />), headerShown: false, }} />
             
         </Tabs>
         </>
